@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "GetStudent";
+}
+<style>
+    #loader1 {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+       /* background: rgba(0,0,0,0.3);*/
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        flex-direction: column;
+        display: none; /* keep this last */
+    }
+
+</style>
+
+<div style="display:none" id="loader1">
+    <img src="~/Content/Ripple@1x-1.0s-200px-200px.gif" height="250" width="250" />
+</div>
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+
+<h2>GetStudent</h2>
+
+
+<table class="table table-bordered table-striped table-hover text-center" style="display:none" id="studentTable">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Father Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<button id="btnLoad" class="btn btn-primary">Load Students</button>
+
+<script>
+
+
+
+    $("#btnLoad").click(function () {
+        $.ajax({
+            url: '/Home/GetStudents',
+            type: 'GET',
+
+            beforeSend: function () {
+                $("#loader1").css("display", "flex");
+            },
+
+            success: function (data) {
+
+                var html = "";
+
+                $.each(data, function (i, item) {
+
+                    html += "<tr>";
+                    html += "<td>" + item.Std_Id + "</td>";
+                    html += "<td>" + item.Student_Name + "</td>";
+                    html += "<td>" + item.Father_Name + "</td>";
+                    html += "<td>" + item.Email + "</td>";
+
+                    // AJAX Action Links
+                    html += "<td>";
+                    html += "<a href='#' class='btn btn-outline-primary btn-sm' onclick='editStudent(" + item.Std_Id + ")'>Edit</a> | ";
+                    html += "<a href='#' class='btn btn-outline-danger btn-sm' onclick='deleteStudent(" + item.Std_Id + ")'>Delete</a>";
+                    //
+
+                    // Ajax action is a razor helper and cannot be directly used in JavaScript. Instead,
+                    //we can generate the URL using Url.Action and then create the link manually.
+                    // while html+ is javascript client side and used to create dynamic content,
+                    //Ajax.ActionLink is a server - side helper that generates HTML on the server before it is sent to the client.
+                    //Razor runs before page loads, JS runs after page loads
+                    @*@Ajax.ActionLink("Edit", "EditStudent", "Home", new { id = item.Std_Id }, new AjaxOptions() { HttpMethod = "GET", UpdateTargetId = "studentTable" }, new { @class = "btn btn-outline-primary btn-sm" });*@
+                    html += "</td>";
+
+                    html += "</tr>";
+                });
+
+                $("#studentTable tbody").html(html);
+            },
+            complete: function () {
+                $("#loader1").hide();   // ✅ hide loader (runs always)
+                $("#studentTable").show();
+            },
+        });
+    });
+
+
+</script>

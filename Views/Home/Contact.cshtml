@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Contact Me</title>
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+</head>
+<body>
+    <div>
+        <h1>Hello From Contacts</h1>
+        <div>
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Code</th>
+                </tr>
+                <tr>
+                    <td id="empid"></td>
+                    <td id="empname"></td>
+                    <td id="empemail"></td>
+                    <td id="empcode"></td>
+                </tr>
+            </table>
+           
+        </div>
+        <input type="button" onclick="BtnClick()" value="Click Me" class="btn btn-primary" />
+    </div>
+</body>
+
+
+</html>
+
+
+<script>
+    function BtnClick() {
+        $.ajax(
+            {
+                url: "/Home/GetData",
+                method: "GET",
+                success: function (data) {
+
+                    /*console.log(data);*/
+                    data = JSON.parse(data);
+                    $("#empid").text(data.EmployeeID);
+                    $("#empname").text(data.FirstName);
+                    $("#empemail").text(data.Email);
+                    $("#empcode").text(data.Code);
+                    alert("Data Fetched Successfully");
+                    /* console.log(data);*/
+                },
+                Error: function (err) {
+                     console.error(err);
+                    alert("Error Fetching Data");
+                }
+            })
+
+    }
+
+
+</script>

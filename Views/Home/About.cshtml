@@ -1,0 +1,84 @@
+﻿
+
+<!DOCTYPE html>
+
+
+    <html>
+    <head>
+        <meta name="viewport" content="width=device-width" />
+        <title>About US</title>
+        <script src="~/Scripts/jquery-3.7.0.js"></script>
+    </head>
+    <body>
+        <br />
+        <div>
+            <form>
+                @*<input type="text" id="stdid" placeholder="Enter Student ID" class="form-control" />
+                <br />*@
+                <input type="text" id="stdname" placeholder="Enter Student Name" class="form-control" />
+                <br />
+                <input type="text" id="fname" placeholder="Enter Father Name" class="form-control" />
+                <br />
+                <input type="text" id="email" placeholder="Enter Email" class="form-control" />
+                <br />
+                <input type="button" onclick="BtnClick()" value="Click Me" class="btn btn-primary" />
+            </form>
+
+            
+        </div>
+    </body>
+
+
+    </html>
+
+
+
+
+    <script>
+
+        function BtnClick() {
+
+            /* var id = $("#stdid").val();*/
+            var name = $("#stdname").val();
+            var fname = $("#fname").val();
+            var email = $("#email").val();
+            var obj =
+            {
+                /* Std_Id: id,*/
+                Student_Name: name,
+                Father_Name: fname,
+                Email: email
+            }
+
+            var result = confirm("Are you sure you want to save data?");
+            if (!result) {
+                return; // stop if user clicks Cancel
+            }
+            SubmitForm(obj);
+        }
+
+        function SubmitForm(obj) {
+            $.ajax
+                ({
+                    url: "/Home/Add_Student",
+                    method: "POST",
+                    data: obj,
+                    //this run when ajax call is successful and we get response from server
+                    success:function (response)
+                    {
+                        if (response.success)
+                        {
+                            alert("Data Added Successfully with Student ID:  " + response.studentId);
+
+                        }
+                        else
+                        {
+                            alert("Error Saving Data");
+                        }
+                    },
+
+                })
+
+        }
+
+    </script>

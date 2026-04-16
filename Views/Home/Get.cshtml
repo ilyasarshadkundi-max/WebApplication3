@@ -1,0 +1,82 @@
+﻿@model IEnumerable<MyModels.EmployeeModel>
+
+@{
+    ViewBag.Title = "Get";
+}
+
+<h2>Get</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.EmployeeID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LastName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Email)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Code)
+        </th>
+        <th>
+        @Html.DisplayNameFor(model => model.Addressmodel.AddressID)
+        </th>
+        <th>
+        @Html.DisplayNameFor(model => model.Addressmodel.Details)
+        </th>
+       <th>
+        @Html.DisplayNameFor(model => model.Addressmodel.State)
+        </th>
+       <th>
+           @Html.DisplayNameFor(model => model.Addressmodel.Country)
+       </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.EmployeeID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FirstName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LastName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Email)
+        </td>
+
+        <td>
+            @Html.DisplayFor(modelItem => item.Code)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Addressmodel.AddressID)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Addressmodel.Details)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Addressmodel.State)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Addressmodel.Country)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { empid = item.EmployeeID }, new { @class = "btn btn-success" }) |
+            @Html.ActionLink("Details", "GetEmployee", new { empid = item.EmployeeID }, new { @class = "btn btn-primary" }) |
+            @Html.ActionLink("Delete", "Delete", new { empid = item.EmployeeID }, new { @class = "btn btn-danger" }) |
+        </td>
+    </tr>
+}
+
+</table>

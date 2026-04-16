@@ -1,0 +1,30 @@
+﻿@model IEnumerable myModels.StudentModel;
+
+@{
+    ViewBag.Title = "PartialView_Data";
+}
+
+<h2>PartialView_Data</h2>
+
+
+@foreach (var item in Model)
+{
+    @Html.Partial("_StudentView", item)
+
+    //Html.RenderPartial("_StudentView", item);
+
+    //var a = @Html.Partial("_StudentView", item);
+}
+
+@*@{Html.RenderPartial("_StudentView");}*@
+
+
+@*partial view is used to render a portion of the view
+    and it can be reused in multiple views.
+    It is a way to break down a large view into smaller, manageable pieces.
+     The partial view can be rendered using the Html.Partial or Html.RenderPartial helper methods.
+     The Html.Partial method returns a string that represents the rendered HTML of the partial view,
+    while the Html.RenderPartial method writes the rendered HTML directly to the response stream. renderpartial is more efficient than partial
+    because it does not return a string and does not require additional memory allocation. However, partial is more flexible
+    because it allows you to capture the rendered HTML as a string and manipulate it before rendering it to the response stream.
+    In this example, we are using the Html.Partial method to render the _StudentView partial view for each item in the Model collection.*@

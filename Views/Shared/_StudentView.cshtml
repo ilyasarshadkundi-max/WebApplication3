@@ -1,0 +1,20 @@
+﻿@model myModels.StudentModel;
+
+@{
+    ViewBag.Title = "StudentView";
+}
+
+<h2>StudentView</h2>
+
+<div class="row" style="border:solid 1px">
+    <div class="col-lg-6">
+
+        <p>ID ---   @Model.Std_Id</p>
+        <p>Name ---   @Model.Student_Name</p>
+        <p>Father Name ---   @Model.Father_Name</p>
+
+    </div>
+    <div class="col-lg-6">
+        <p>Email ---   @Model.Email</p>
+    </div>
+</div>
