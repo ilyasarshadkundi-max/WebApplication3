@@ -148,6 +148,10 @@ namespace WebApplication3.Controllers
 
         }
 
-
+        //what is HTML.Raw?
+        //HTML.Raw is a method in ASP.NET MVC that allows you to render raw HTML content in a view.
+        // like if you have a string that contains HTML tags and you want to render it as HTML instead of plain text,
+        // you can use HTML.Raw to achieve that.
+        //example: @Html.Raw("<b>This is bold text</b>") will render the text in bold instead of showing the HTML tags as plain text.
     }
 }
